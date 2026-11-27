@@ -7,24 +7,7 @@
 ![Version](https://img.shields.io/badge/version-1.0.0-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6)
-![Vite](https://img.shields.io/badge/Vite-6.x-646CFF?logo=vite&logoColor=white)
 
----
-
-## 📋 Daftar Isi
-
-- [Tentang Project](#-tentang-project)
-- [Latar Belakang](#-latar-belakang)
-- [Masalah yang Diselesaikan](#-masalah-yang-diselesaikan)
-- [Fitur Utama & Peran Pengguna](#-fitur-utama--peran-pengguna)
-- [Teknologi yang Digunakan](#-teknologi-yang-digunakan)
-- [Struktur Project](#-struktur-project)
-- [Cara Menjalankan](#-cara-menjalankan)
-- [Panduan Penggunaan](#-panduan-penggunaan)
-- [Test Case](#-test-case)
-- [Kontributor](#-kontributor)
-- [Mitra](#-mitra)
-- [Lisensi](#-lisensi)
 
 ---
 

@@ -3,237 +3,203 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sistem Peminjaman Alat Pengajar Dosen</title>
-  <link rel="stylesheet" href="styles.css" />
+  <title>Sistem Peminjaman Alat Mengajar - Fakultas Vokasi UB</title>
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <div class="layout">
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
 
     <!-- SIDEBAR -->
-    <aside class="sidebar" id="sidebar">
+    <aside id="sidebar" class="sidebar">
       <div class="brand">
-        <div class="brand-logo">🎓</div>
+        <div class="brand-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/b/bb/Logo_Universitas_Brawijaya.svg?utm_source=id.wikipedia.org&utm_campaign=index&utm_content=original" alt="Logo Universitas Brawijaya"></div>
         <div class="brand-text">
-          <strong>Peminjaman Alat</strong>
+          <strong>Inventaris Vokasi</strong>
           <span>Fakultas Vokasi UB</span>
         </div>
       </div>
 
-      <!-- ======================================================== -->
-      <!-- PILIHAN PERAN (ROLE SWITCHER): Membedakan Admin & Peminjam -->
-      <!-- ======================================================== -->
+      <!-- PEMILIH PERAN -->
       <div class="role-switcher">
-        <label for="roleSelector" class="role-label">Masuk Sebagai:</label>
+        <label for="roleSelector" class="role-label">Mode Pengguna</label>
         <select id="roleSelector" class="role-select">
-          <option value="admin">👨‍💼 Admin (Pengelola)</option>
-          <option value="peminjam">👤 Peminjam (Mahasiswa/Dosen)</option>
+          <option value="peminjam" selected>👤 Peminjam (Mahasiswa)</option>
+          <option value="admin">👨‍💼 Admin Inventaris</option>
         </select>
       </div>
 
-      <nav class="menu" aria-label="Menu utama">
-        <!-- Label Menu Admin -->
-        <p class="menu-label" data-role="admin">Menu Utama Admin</p>
-
-        <!-- 1. DASHBOARD: Hanya untuk Admin -->
-        <button class="tab active" data-tab="dashboard" data-role="admin">
-          <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></span>
-          <span class="nav-text">Dashboard</span>
+      <!-- MENU NAVIGASI -->
+      <nav class="menu">
+        <!-- MENU PEMINJAM -->
+        <div class="menu-label" data-role="peminjam">Menu Peminjam</div>
+        <button type="button" class="tab active" data-tab="borrow" data-role="peminjam">
+          <span class="nav-text">📝 Form Pengajuan</span>
+        </button>
+        <button type="button" class="tab" data-tab="my-logs" data-role="peminjam">
+          <span class="nav-text">📋 Log Peminjaman</span>
+        </button>
+        <button type="button" class="tab" data-tab="missing" data-role="peminjam">
+          <span class="nav-text">📦 Permintaan Alat</span>
+          <span id="badgeMissing" class="nav-badge warn" hidden>0</span>
         </button>
 
-        <!-- Label Menu Peminjam -->
-        <p class="menu-label" data-role="peminjam">Menu Peminjam</p>
-
-        <!-- 2. FORM PENGAJUAN: Bisa diakses Admin maupun Peminjam -->
-        <button class="tab" data-tab="borrow" data-role="all">
-          <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg></span>
-          <span class="nav-text">Form Pengajuan</span>
+        <!-- MENU ADMIN -->
+        <div class="menu-label" data-role="admin">Menu Admin</div>
+        <button type="button" class="tab" data-tab="dashboard" data-role="admin">
+          <span class="nav-text">📊 Dasbor Ringkasan</span>
         </button>
-
-        <!-- 3. LOG PEMINJAMAN SAYA: Khusus untuk Peminjam -->
-        <button class="tab" data-tab="my-logs" data-role="peminjam">
-          <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg></span>
-          <span class="nav-text">Log Peminjaman Saya</span>
+        <button type="button" class="tab" data-tab="active" data-role="admin">
+          <span class="nav-text">⏳ Peminjaman Aktif</span>
+          <span id="badgeActive" class="nav-badge" hidden>0</span>
         </button>
-
-        <!-- 4. SEDANG DIPINJAM: Khusus Admin -->
-        <button class="tab" data-tab="active" data-role="admin">
-          <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></span>
-          <span class="nav-text">Sedang Dipinjam</span>
-          <span class="nav-badge" id="badgeActive" hidden></span>
+        <button type="button" class="tab" data-tab="packages" data-role="admin">
+          <span class="nav-text">🧰 Kelola Paket Alat</span>
         </button>
-
-        <!-- KELOMPOK MENU KELOLA ADMIN -->
-        <p class="menu-label" data-role="admin">Kelola Data</p>
-
-        <!-- 5. PAKET ALAT: Khusus Admin -->
-        <button class="tab" data-tab="packages" data-role="admin">
-          <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
-          <span class="nav-text">Paket Alat</span>
-        </button>
-
-        <!-- 6. PERMINTAAN ALAT: Khusus Admin -->
-        <button class="tab" data-tab="missing" data-role="admin">
-          <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
-          <span class="nav-text">Permintaan Alat</span>
-          <span class="nav-badge warn" id="badgeMissing" hidden></span>
-        </button>
-
-        <!-- 7. RIWAYAT LENGKAP: Khusus Admin -->
-        <button class="tab" data-tab="history" data-role="admin">
-          <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
-          <span class="nav-text">Riwayat (Admin)</span>
+        <button type="button" class="tab" data-tab="history" data-role="admin">
+          <span class="nav-text">🗂️ Riwayat Pengembalian</span>
         </button>
       </nav>
 
       <div class="sidebar-footer">
-        <span>D3 Teknologi Informasi</span>
-        <span>Kelompok 01</span>
+        <span>Sistem Peminjaman Alat</span>
+        <span>Fakultas Vokasi UB</span>
       </div>
     </aside>
 
-    <div class="sidebar-overlay" id="sidebarOverlay"></div>
-
-    <!-- AREA UTAMA -->
+    <!-- KONTEN UTAMA -->
     <div class="main-wrap">
       <header class="topbar">
-        <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-        </button>
+        <button type="button" id="menuToggle" class="menu-toggle" aria-label="Buka Menu">☰</button>
         <div class="topbar-title">
-          <h1>Sistem Peminjaman Alat Pengajar</h1>
-          <p class="subtitle">Fakultas Vokasi - Universitas Brawijaya</p>
+          <h1>Sistem Peminjaman Alat Mengajar</h1>
+          <div class="subtitle">Pengelolaan Sarana Perkuliahan Fakultas Vokasi UB</div>
         </div>
-        <!-- Indikator Mode Pengguna Saat Ini -->
-        <div class="topbar-role" id="topbarRole">👨‍💼 Mode: Admin</div>
-        <div class="topbar-date" id="topbarDate"></div>
+        <span id="topbarRole" class="topbar-role">👤 Mode: Peminjam</span>
+        <span id="topbarDate" class="topbar-date"></span>
       </header>
 
       <main class="content">
-        <!-- 1. DASHBOARD (KHUSUS ADMIN) -->
-        <section id="dashboard" class="view active">
-          <h2>Ringkasan</h2>
-          <div class="summary-cards" id="summaryCards"></div>
-          <h3>Peringatan</h3>
-          <ul class="alert-list" id="alertList"></ul>
-        </section>
-
-        <!-- 2. FORM PENGAJUAN (ADMIN & PEMINJAM) -->
-        <section id="borrow" class="view">
-          <h2>Form Pengajuan Peminjaman</h2>
+        <!-- 1. FORM PENGAJUAN (PEMINJAM) -->
+        <section id="borrow" class="view active">
+          <h2>Form Pengajuan Peminjaman Alat</h2>
+          <div class="info-banner">
+            Silakan isi data diri serta waktu peminjaman dan pengembalian dengan lengkap.
+          </div>
           <form id="borrowForm" class="form">
             <div class="form-grid">
-              <label>Nama Peminjam
-                <input type="text" id="f-name" required />
+              <label>Nama Lengkap Peminjam
+                <input type="text" id="f-name" placeholder="Masukkan nama lengkap" required />
               </label>
-              <label>NIM / NIP
-                <input type="text" id="f-nim" required />
+              <label>NIM
+                <input type="text" id="f-nim" placeholder="Masukkan NIM" required />
               </label>
-              <label>Kelas / Mata Kuliah
-                <input type="text" id="f-class" required />
+              <label>Kelas
+                <input type="text" id="f-class" placeholder="Contoh: TI-2A" required />
               </label>
-              <label>Ruang Tujuan
-                <input type="text" id="f-room" required />
+              <label>Mata Kuliah
+                <input type="text" id="f-subject" placeholder="Contoh: Pemrograman Web" />
+              </label>
+              <label>Ruangan Kelas
+                <input type="text" id="f-room" placeholder="Contoh: Gedung A Ruang 302" required />
+              </label>
+              <label>Tanggal & Jam Pinjam
+                <input type="datetime-local" id="f-date" required />
+              </label>
+              <label>Tanggal & Jam Batas Kembali
+                <input type="datetime-local" id="f-due" required />
               </label>
               <label>Pilih Paket Alat
                 <select id="f-package" required></select>
-              </label>
-              <label>Tanggal Pinjam
-                <input type="date" id="f-date" required />
-              </label>
-              <label>Batas Kembali
-                <input type="datetime-local" id="f-due" required />
               </label>
             </div>
             <div id="packagePreview" class="package-preview"></div>
             <div class="form-actions">
               <button type="submit" class="btn primary">Ajukan Peminjaman</button>
-              <button type="reset" class="btn secondary">Reset</button>
+              <button type="reset" class="btn secondary">Atur Ulang</button>
             </div>
           </form>
         </section>
 
-        <!-- 3. LOG PEMINJAMAN SAYA (KHUSUS PEMINJAM) -->
+        <!-- 2. LOG PEMINJAMAN (PEMINJAM) -->
         <section id="my-logs" class="view">
-          <div class="view-head">
-            <div>
-              <h2>Log Peminjaman Saya</h2>
-              <p class="subtitle">Pantau status alat yang sedang Anda pinjam maupun riwayat sebelumnya</p>
-            </div>
-          </div>
-
-          <!-- Banner Edukasi / Petunjuk untuk Peminjam -->
-          <div class="info-banner">
-            💡 <b>Petunjuk:</b> Masukkan NIM atau Nama Anda di kotak pencarian di bawah untuk melihat status peminjaman Anda.
-          </div>
-
+          <h2>Log Peminjaman Mahasiswa</h2>
           <div class="toolbar">
-            <input type="text" id="searchMyLogs" placeholder="🔍 Cari berdasarkan NIM atau Nama Anda..." />
+            <input type="search" id="searchMyLogs" placeholder="Cari berdasarkan nama, NIM, atau paket..." />
           </div>
-
-          <!-- Tempat kartu daftar log peminjam dirender -->
           <div id="myLogsList" class="card-list"></div>
         </section>
 
-        <!-- SEDANG DIPINJAM -->
+        <!-- 3. PERMINTAAN ALAT (PEMINJAM) -->
+        <section id="missing" class="view">
+          <div class="view-head">
+            <h2>Permintaan & Laporan Kekurangan Alat</h2>
+            <button type="button" id="btnAddMissing" class="btn primary">+ Buat Permintaan Alat</button>
+          </div>
+          <div id="missingList" class="card-list"></div>
+        </section>
+
+        <!-- 4. DASBOR (ADMIN) -->
+        <section id="dashboard" class="view">
+          <h2>Dasbor Ringkasan Inventaris</h2>
+          <div id="summaryCards" class="summary-cards"></div>
+          <h3>Peringatan & Permintaan Terbaru</h3>
+          <ul id="alertList" class="alert-list"></ul>
+        </section>
+
+        <!-- 5. PEMINJAMAN AKTIF (ADMIN) -->
         <section id="active" class="view">
-          <h2>Alat Sedang Dipinjam</h2>
+          <h2>Daftar Peminjaman Aktif</h2>
           <div class="toolbar">
-            <input type="text" id="searchActive" placeholder="🔍 Cari nama / NIM / ruang..." />
+            <input type="search" id="searchActive" placeholder="Cari peminjam, NIM, atau ruangan..." />
             <select id="filterActive">
               <option value="all">Semua Status</option>
-              <option value="borrowed">Dipinjam</option>
+              <option value="borrowed">Sedang Dipinjam</option>
               <option value="overdue">Terlambat</option>
             </select>
           </div>
           <div id="activeList" class="card-list"></div>
         </section>
 
-        <!-- PAKET ALAT -->
+        <!-- 6. KELOLA PAKET ALAT (ADMIN) -->
         <section id="packages" class="view">
           <div class="view-head">
-            <h2>Manajemen Paket Alat</h2>
-            <button class="btn primary" id="btnAddPackage">+ Tambah Paket</button>
+            <h2>Kelola Paket Alat</h2>
+            <button type="button" id="btnAddPackage" class="btn primary">+ Tambah Paket</button>
           </div>
           <div id="packageList" class="card-list"></div>
         </section>
 
-        <!-- PERMINTAAN ALAT -->
-        <section id="missing" class="view">
-          <div class="view-head">
-            <h2>Permintaan Alat (Paket Tidak Lengkap)</h2>
-            <button class="btn primary" id="btnAddMissing">+ Buat Permintaan</button>
-          </div>
-          <div id="missingList" class="card-list"></div>
-        </section>
-
-        <!-- RIWAYAT -->
+        <!-- 7. RIWAYAT PENGEMBALIAN (ADMIN) -->
         <section id="history" class="view">
-          <h2>Riwayat Peminjaman</h2>
+          <h2>Riwayat Pengembalian Alat</h2>
           <div class="toolbar">
-            <input type="text" id="searchHistory" placeholder="🔍 Cari riwayat..." />
+            <input type="search" id="searchHistory" placeholder="Cari riwayat berdasarkan nama, NIM, atau paket..." />
           </div>
           <div id="historyList" class="card-list"></div>
         </section>
       </main>
 
       <footer>
-        <p>&copy; 2026 - Kelompok 01 | D3 Teknologi Informasi</p>
+        &copy; 2026 Sistem Peminjaman Alat Pengajar &mdash; Fakultas Vokasi Universitas Brawijaya
       </footer>
     </div>
   </div>
 
-  <!-- MODAL -->
+  <!-- MODAL POP-UP -->
   <div id="modal" class="modal hidden">
     <div class="modal-content">
       <div class="modal-header">
-        <h3 id="modalTitle">Modal</h3>
-        <button class="close-btn" id="modalClose">&times;</button>
+        <h3 id="modalTitle">Judul Modal</h3>
+        <button type="button" id="modalClose" class="close-btn">&times;</button>
       </div>
       <div id="modalBody" class="modal-body"></div>
     </div>
   </div>
 
-  <!-- SCRIPT UTAMA DENGAN SISTEM MODUL (ES MODULES) -->
+  <!-- WADAH NOTIFIKASI UI (TOAST) -->
+  <div id="toastContainer" class="toast-container"></div>
+
   <script type="module" src="./app.js"></script>
 </body>
 </html>

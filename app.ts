@@ -1,6 +1,3 @@
-// ========================================================
-// IMPORT DARI MODUL DATA (data.ts)
-// ========================================================
 import { Repo, EquipmentPackage, BorrowRecord, MissingRequest, ItemStatus } from './data.js';
 
 // Deklarasi fungsi global pada window untuk event onclick di HTML dinamis
@@ -391,9 +388,10 @@ function renderDashboard(): void {
       alerts.push(`
         <div class="alert-row">
           <span>📦 Permintaan alat dari <b>${escapeHTML(m.requestedBy)}</b> untuk <b>${escapeHTML(m.packageName)}</b>: ${escapeHTML(m.missingItems.join(', '))}</span>
-          <button type="button" class="btn success small" onclick="resolveMissing('${m.id}')">✓ Tandai Selesai</button>
+          <button type="button" class="btn success small" onclick="resolveMissing('${m.id}')">✓ Di tukar</button>
         </div>
       `);
+      updateNavBadges();
     });
 
   const alertList = document.getElementById('alertList');
@@ -402,6 +400,7 @@ function renderDashboard(): void {
       ? alerts.map(a => `<li>${a}</li>`).join('')
       : '<li>✅ Tidak ada peringatan saat ini.</li>';
   }
+  updateNavBadges();
 }
 
 // ========================================================
@@ -690,6 +689,7 @@ window.submitMissingFromBorrow = function (borrowId: string): void {
   closeModal();
   showToast('Laporan alat hilang/rusak berhasil dikirim ke Admin!', 'warn');
   renderAll();
+  updateNavBadges();
 };
 
 // ========================================================
@@ -915,16 +915,49 @@ window.submitMissing = function (): void {
   renderAll();
 };
 
-window.resolveMissing = function (id: string): void {
-  const missingList = Repo.getMissing();
-  const m = missingList.find(x => x.id === id);
-  if (!m) return;
 
-  m.status = 'resolved';
+window.resolveMissing = function (id: string): void {
+  // Ambil daftar permintaan alat
+  const missingList = Repo.getMissing();
+
+  // Cari permintaan berdasarkan ID
+  const request = missingList.find(m => m.id === id);
+
+  if (!request) return;
+
+  // Ubah status permintaan menjadi selesai
+  request.status = 'resolved';
   Repo.saveMissing(missingList);
-  showToast('Permintaan alat telah ditandai selesai.', 'success');
+
+  // Ambil daftar paket alat
+  const packages = Repo.getPackages();
+
+  // Cari paket yang berkaitan dengan permintaan
+  const pkg = packages.find(
+    p => p.id === request.packageId
+  );
+
+  if (pkg) {
+    // Ubah status alat yang dilaporkan menjadi tersedia
+    pkg.items.forEach(item => {
+      if (request.missingItems.includes(item.name)) {
+        item.status = 'borrowed';
+      }
+    });
+
+    // Simpan perubahan status alat
+    Repo.savePackages(packages);
+  }
+
+  // Tampilkan notifikasi dan perbarui tampilan
+  showToast(
+    'Permintaan selesai. Status alat kembali tersedia!',
+    'success'
+  );
+
   renderAll();
 };
+
 
 window.deleteMissing = function (id: string): void {
   const m = Repo.getMissing().find(x => x.id === id);

@@ -1,6 +1,3 @@
-// ========================================================
-// IMPORT DARI MODUL DATA (data.ts)
-// ========================================================
 import { Repo } from './data.js';
 // Sandi akses untuk masuk sebagai Admin (dapat diubah sesuai kebutuhan)
 const ADMIN_PASSWORD = 'admin123';
@@ -307,9 +304,10 @@ function renderDashboard() {
         alerts.push(`
         <div class="alert-row">
           <span>📦 Permintaan alat dari <b>${escapeHTML(m.requestedBy)}</b> untuk <b>${escapeHTML(m.packageName)}</b>: ${escapeHTML(m.missingItems.join(', '))}</span>
-          <button type="button" class="btn success small" onclick="resolveMissing('${m.id}')">✓ Tandai Selesai</button>
+          <button type="button" class="btn success small" onclick="resolveMissing('${m.id}')">✓ Di tukar</button>
         </div>
       `);
+        updateNavBadges();
     });
     const alertList = document.getElementById('alertList');
     if (alertList) {
@@ -317,6 +315,7 @@ function renderDashboard() {
             ? alerts.map(a => `<li>${a}</li>`).join('')
             : '<li>✅ Tidak ada peringatan saat ini.</li>';
     }
+    updateNavBadges();
 }
 // ========================================================
 // FORM PEMINJAMAN (KHUSUS PEMINJAM)
@@ -555,6 +554,7 @@ window.submitMissingFromBorrow = function (borrowId) {
     closeModal();
     showToast('Laporan alat hilang/rusak berhasil dikirim ke Admin!', 'warn');
     renderAll();
+    updateNavBadges();
 };
 // ========================================================
 // KELOLA PAKET ALAT (ADMIN)
@@ -751,13 +751,31 @@ window.submitMissing = function () {
     renderAll();
 };
 window.resolveMissing = function (id) {
+    // Ambil daftar permintaan alat
     const missingList = Repo.getMissing();
-    const m = missingList.find(x => x.id === id);
-    if (!m)
+    // Cari permintaan berdasarkan ID
+    const request = missingList.find(m => m.id === id);
+    if (!request)
         return;
-    m.status = 'resolved';
+    // Ubah status permintaan menjadi selesai
+    request.status = 'resolved';
     Repo.saveMissing(missingList);
-    showToast('Permintaan alat telah ditandai selesai.', 'success');
+    // Ambil daftar paket alat
+    const packages = Repo.getPackages();
+    // Cari paket yang berkaitan dengan permintaan
+    const pkg = packages.find(p => p.id === request.packageId);
+    if (pkg) {
+        // Ubah status alat yang dilaporkan menjadi tersedia
+        pkg.items.forEach(item => {
+            if (request.missingItems.includes(item.name)) {
+                item.status = 'borrowed';
+            }
+        });
+        // Simpan perubahan status alat
+        Repo.savePackages(packages);
+    }
+    // Tampilkan notifikasi dan perbarui tampilan
+    showToast('Permintaan selesai. Status alat kembali tersedia!', 'success');
     renderAll();
 };
 window.deleteMissing = function (id) {

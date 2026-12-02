@@ -816,24 +816,27 @@ function tampilkanLaporan() {
     `)
         .join('');
 }
-document.getElementById('tombolTambahLaporan')?.addEventListener('click', () => {
-    const daftarPaket = GudangData.ambilPaket();
-    bukaModal('Buat Permintaan Alat', `
-    <label>Pilih Paket Terkait
-      <select id="inputPaketLaporan">${daftarPaket.map(p => `<option value="${p.id}">${amankanHTML(p.nama)}</option>`).join('')}</select>
-    </label>
-    <label>Alat yang Diminta (pisahkan dengan koma)
-      <textarea id="inputBarangLaporan" rows="3" placeholder="Contoh: Spidol Whiteboard, Kabel HDMI"></textarea>
-    </label>
-    <label>Nama Peminta & NIM
-      <input id="inputPelapor" placeholder="Contoh: Budi Santoso (22314070111)">
-    </label>
-    <label>Catatan Kebutuhan
-      <textarea id="inputCatatanLaporan" rows="2" placeholder="Contoh: Dibutuhkan untuk kelas Gedung A Ruang 201"></textarea>
-    </label>
-    <button type="button" class="tombol utama jarak-atas" onclick="kirimLaporanManual()">Kirim Permintaan</button>
-    `);
-});
+// document.getElementById('tombolTambahLaporan')?.addEventListener('click', () => {
+//   const daftarPaket = GudangData.ambilPaket();
+//   bukaModal(
+//     'Buat Permintaan Alat',
+//     `
+//     <label>Pilih Paket Terkait
+//       <select id="inputPaketLaporan">${daftarPaket.map(p => `<option value="${p.id}">${amankanHTML(p.nama)}</option>`).join('')}</select>
+//     </label>
+//     <label>Alat yang Diminta (pisahkan dengan koma)
+//       <textarea id="inputBarangLaporan" rows="3" placeholder="Contoh: Spidol Whiteboard, Kabel HDMI"></textarea>
+//     </label>
+//     <label>Nama Peminta & NIM
+//       <input id="inputPelapor" placeholder="Contoh: Budi Santoso (22314070111)">
+//     </label>
+//     <label>Catatan Kebutuhan
+//       <textarea id="inputCatatanLaporan" rows="2" placeholder="Contoh: Dibutuhkan untuk kelas Gedung A Ruang 201"></textarea>
+//     </label>
+//     <button type="button" class="tombol utama jarak-atas" onclick="kirimLaporanManual()">Kirim Permintaan</button>
+//     `
+//   );
+// });
 window.kirimLaporanManual = function () {
     const idPaket = document.getElementById('inputPaketLaporan').value;
     const teksBarang = document.getElementById('inputBarangLaporan').value;

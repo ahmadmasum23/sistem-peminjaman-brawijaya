@@ -1,6 +1,4 @@
-// ========================================================
-// PENYIMPANAN LOKAL (LOCAL STORAGE)
-// ========================================================
+// Local Storage
 export const KUNCI_PENYIMPANAN = {
     paket: 'sp_packages',
     peminjaman: 'sp_records',
@@ -13,9 +11,7 @@ export function muatData(kunci, bawaan) {
 export function simpanData(kunci, data) {
     localStorage.setItem(kunci, JSON.stringify(data));
 }
-// ========================================================
-// PENYESUAIAN DATA LAMA (AGAR DATA SEBELUMNYA TETAP TERBACA)
-// ========================================================
+// Penyesuaian Data Lama (Agar data lama tetap bisa digunakan yang baru)
 function ubahStatusBarangLama(status) {
     if (status === 'borrowed' || status === 'dipinjam')
         return 'dipinjam';
@@ -94,9 +90,7 @@ function migrasiDataLama() {
         simpanData(KUNCI_PENYIMPANAN.laporan, laporanBaru);
     }
 }
-// ========================================================
-// DATA AWAL (DIISI OTOMATIS JIKA PENYIMPANAN MASIH KOSONG)
-// ========================================================
+// Data Awal Paket (Diisi Otomatis Jika Belum Ada Data)
 export function isiDataAwal() {
     if (!localStorage.getItem(KUNCI_PENYIMPANAN.paket)) {
         const daftarPaketAwal = [
@@ -176,9 +170,7 @@ export function isiDataAwal() {
     }
     migrasiDataLama();
 }
-// ========================================================
-// GUDANG DATA (PENGELOLA AKSES BACA & TULIS DATA)
-// ========================================================
+// Pengeola Akses Baca & Tulis Data
 export const GudangData = {
     ambilPaket() {
         return muatData(KUNCI_PENYIMPANAN.paket, []);

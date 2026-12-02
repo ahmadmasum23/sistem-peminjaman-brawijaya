@@ -1,9 +1,7 @@
 import { GudangData } from './data.js';
-// Kata sandi akses untuk masuk ke Mode Admin
+// Kata sandi admin
 const SANDI_ADMIN = 'admin123';
-// ========================================================
-// SISTEM NOTIFIKASI UI (MENGGANTIKAN ALERT BROWSER)
-// ========================================================
+// Notifikasi 
 function tampilkanNotifikasi(pesan, jenis = 'info', durasi = 3800) {
     let wadah = document.getElementById('wadahNotifikasi');
     if (!wadah) {
@@ -34,9 +32,7 @@ function hapusNotifikasi(elemen) {
     elemen.classList.remove('tampil');
     setTimeout(() => elemen.remove(), 250);
 }
-// ========================================================
 // DIALOG KONFIRMASI UI (MENGGANTIKAN CONFIRM BROWSER)
-// ========================================================
 function tampilkanKonfirmasi(opsi) {
     const kelas = opsi.kelasTombol || 'utama';
     bukaModal(opsi.judul, `
@@ -50,9 +46,7 @@ function tampilkanKonfirmasi(opsi) {
 window.tutupModalKonfirmasi = function () {
     tutupModal();
 };
-// ========================================================
-// MENU SAMPING (SIDEBAR) UNTUK LAYAR KECIL
-// ========================================================
+// SideBar Menu
 const menuSamping = document.getElementById('menuSamping');
 const lapisanMenu = document.getElementById('lapisanMenu');
 function bukaMenuSamping() {
@@ -65,9 +59,7 @@ function tutupMenuSamping() {
 }
 document.getElementById('tombolMenu')?.addEventListener('click', bukaMenuSamping);
 lapisanMenu?.addEventListener('click', tutupMenuSamping);
-// ========================================================
-// NAVIGASI TAB HALAMAN
-// ========================================================
+// Navigasi Tab Halaman
 function pindahTab(idTab) {
     document.querySelectorAll('.tab').forEach(tombol => tombol.classList.remove('aktif'));
     document.querySelectorAll('.tampilan').forEach(bagian => bagian.classList.remove('aktif'));
@@ -91,9 +83,7 @@ document.querySelectorAll('.tab').forEach(tombol => {
         }
     });
 });
-// ========================================================
-// MANAJEMEN PERAN PENGGUNA (ADMIN VS PEMINJAM + SANDI ADMIN)
-// ========================================================
+// Manajemen Role (ADMIN VS PEMINJAM + SANDI ADMIN)
 let peranAktif = 'peminjam';
 let adminSudahMasuk = false;
 function terapkanTampilanPeran(peran) {
@@ -173,9 +163,7 @@ if (pilihPeranEl) {
         aturPeran(pilihan);
     });
 }
-// ========================================================
 // JENDELA MODAL POP-UP
-// ========================================================
 const jendelaModal = document.getElementById('jendelaModal');
 const judulModal = document.getElementById('judulModal');
 const badanModal = document.getElementById('badanModal');
@@ -210,9 +198,7 @@ jendelaModal?.addEventListener('click', (e) => {
         }
     }
 });
-// ========================================================
 // FUNGSI BANTU UMUM
-// ========================================================
 function formatTanggal(iso) {
     if (!iso)
         return '-';
@@ -243,7 +229,7 @@ function labelStatusBarang(status) {
             return status;
     }
 }
-// TAMPILAN TANGGAL HARI INI DI BILAH ATAS
+// Tampilan Tanggal di Bagian Atas
 const tanggalAtas = document.getElementById('tanggalAtas');
 if (tanggalAtas) {
     tanggalAtas.textContent = new Date().toLocaleDateString('id-ID', {
@@ -253,9 +239,7 @@ if (tanggalAtas) {
         year: 'numeric'
     });
 }
-// ========================================================
-// LENCANA ANGKA DI MENU SAMPING
-// ========================================================
+// Lencana angka di menu samping
 function perbaruiLencanaMenu() {
     const jumlahAktif = GudangData.ambilPeminjaman().filter(p => p.status !== 'dikembalikan').length;
     const jumlahMenunggu = GudangData.ambilLaporan().filter(l => l.status === 'menunggu').length;
@@ -270,9 +254,7 @@ function perbaruiLencanaMenu() {
         lencanaLaporan.hidden = jumlahMenunggu === 0;
     }
 }
-// ========================================================
-// DASBOR RINGKASAN (ADMIN)
-// ========================================================
+// Dabor Ringkasan (Admin)
 function tampilkanDasbor() {
     const daftarPinjam = GudangData.ambilPeminjaman();
     const daftarPaket = GudangData.ambilPaket();
@@ -334,9 +316,7 @@ function tampilkanDasbor() {
     }
     perbaruiLencanaMenu();
 }
-// ========================================================
 // FORM PENGAJUAN PEMINJAMAN (PEMINJAM)
-// ========================================================
 function isiPilihanPaket() {
     const pilihan = document.getElementById('inputPaket');
     if (!pilihan)
@@ -420,9 +400,7 @@ document.getElementById('formulirPinjam')?.addEventListener('submit', (e) => {
     tampilkanSemua();
     pindahTab('log-saya');
 });
-// ========================================================
 // DAFTAR PEMINJAMAN AKTIF (ADMIN)
-// ========================================================
 function tampilkanAktif() {
     const inputCari = document.getElementById('cariAktif');
     const inputFilter = document.getElementById('filterAktif');
@@ -511,9 +489,7 @@ window.konfirmasiPengembalian = function (id) {
     tampilkanNotifikasi('Alat berhasil dikembalikan dan status diperbarui!', 'sukses');
     tampilkanSemua();
 };
-// ========================================================
 // LAPORAN ALAT HILANG / RUSAK (DARI LOG PEMINJAM)
-// ========================================================
 function ambilBarangSudahDilaporkan(catatan) {
     const sudahDilaporkan = new Set();
     const daftarLaporan = GudangData.ambilLaporan();
@@ -627,9 +603,7 @@ window.kirimLaporanDariPinjaman = function (idPinjam) {
     tampilkanSemua();
     perbaruiLencanaMenu();
 };
-// ========================================================
 // KELOLA PAKET ALAT (ADMIN)
-// ========================================================
 function tampilkanPaket() {
     const daftarPaket = GudangData.ambilPaket();
     const wadahDaftar = document.getElementById('daftarPaket');
@@ -814,9 +788,7 @@ window.konfirmasiHapusPaket = function (id) {
     tampilkanNotifikasi('Paket alat berhasil dihapus.', 'info');
     tampilkanSemua();
 };
-// ========================================================
 // PERMINTAAN & LAPORAN KEKURANGAN ALAT (PEMINJAM)
-// ========================================================
 function tampilkanLaporan() {
     const daftarLaporan = GudangData.ambilLaporan();
     const wadahDaftar = document.getElementById('daftarLaporan');
@@ -943,9 +915,7 @@ window.konfirmasiBatalLaporan = function (id) {
     }
     tampilkanSemua();
 };
-// ========================================================
 // RIWAYAT PENGEMBALIAN (ADMIN)
-// ========================================================
 function tampilkanRiwayat() {
     const inputCari = document.getElementById('cariRiwayat');
     const kataKunci = inputCari ? inputCari.value.toLowerCase() : '';
@@ -978,9 +948,7 @@ function tampilkanRiwayat() {
         .join('');
 }
 document.getElementById('cariRiwayat')?.addEventListener('input', tampilkanRiwayat);
-// ========================================================
 // LOG PEMINJAMAN SAYA (KHUSUS PEMINJAM + LAPOR ALAT HILANG)
-// ========================================================
 function tampilkanLogSaya() {
     const inputCari = document.getElementById('cariLogSaya');
     const kataKunci = inputCari ? inputCari.value.toLowerCase().trim() : '';
@@ -1045,9 +1013,7 @@ function tampilkanLogSaya() {
         .join('');
 }
 document.getElementById('cariLogSaya')?.addEventListener('input', tampilkanLogSaya);
-// ========================================================
 // PERBARUI SELURUH TAMPILAN APLIKASI
-// ========================================================
 function tampilkanSemua() {
     tampilkanDasbor();
     isiPilihanPaket();

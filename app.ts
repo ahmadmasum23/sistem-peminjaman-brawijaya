@@ -30,15 +30,13 @@ declare global {
   }
 }
 
-// Kata sandi akses untuk masuk ke Mode Admin
+// Kata sandi admin
 const SANDI_ADMIN = 'admin123';
 
 type PeranPengguna = 'admin' | 'peminjam';
 type JenisNotifikasi = 'sukses' | 'peringatan' | 'bahaya' | 'info';
 
-// ========================================================
-// SISTEM NOTIFIKASI UI (MENGGANTIKAN ALERT BROWSER)
-// ========================================================
+// Notifikasi 
 function tampilkanNotifikasi(
   pesan: string,
   jenis: JenisNotifikasi = 'info',
@@ -80,9 +78,7 @@ function hapusNotifikasi(elemen: HTMLElement): void {
   setTimeout(() => elemen.remove(), 250);
 }
 
-// ========================================================
 // DIALOG KONFIRMASI UI (MENGGANTIKAN CONFIRM BROWSER)
-// ========================================================
 function tampilkanKonfirmasi(opsi: {
   judul: string;
   pesan: string;
@@ -107,9 +103,7 @@ window.tutupModalKonfirmasi = function (): void {
   tutupModal();
 };
 
-// ========================================================
-// MENU SAMPING (SIDEBAR) UNTUK LAYAR KECIL
-// ========================================================
+// SideBar Menu
 const menuSamping = document.getElementById('menuSamping');
 const lapisanMenu = document.getElementById('lapisanMenu');
 
@@ -126,9 +120,7 @@ function tutupMenuSamping(): void {
 document.getElementById('tombolMenu')?.addEventListener('click', bukaMenuSamping);
 lapisanMenu?.addEventListener('click', tutupMenuSamping);
 
-// ========================================================
-// NAVIGASI TAB HALAMAN
-// ========================================================
+// Navigasi Tab Halaman
 function pindahTab(idTab: string): void {
   document.querySelectorAll('.tab').forEach(tombol => tombol.classList.remove('aktif'));
   document.querySelectorAll('.tampilan').forEach(bagian => bagian.classList.remove('aktif'));
@@ -157,9 +149,7 @@ document.querySelectorAll<HTMLElement>('.tab').forEach(tombol => {
   });
 });
 
-// ========================================================
-// MANAJEMEN PERAN PENGGUNA (ADMIN VS PEMINJAM + SANDI ADMIN)
-// ========================================================
+// Manajemen Role (ADMIN VS PEMINJAM + SANDI ADMIN)
 let peranAktif: PeranPengguna = 'peminjam';
 let adminSudahMasuk = false;
 
@@ -254,9 +244,7 @@ if (pilihPeranEl) {
   });
 }
 
-// ========================================================
 // JENDELA MODAL POP-UP
-// ========================================================
 const jendelaModal = document.getElementById('jendelaModal');
 const judulModal = document.getElementById('judulModal');
 const badanModal = document.getElementById('badanModal');
@@ -293,9 +281,7 @@ jendelaModal?.addEventListener('click', (e: MouseEvent) => {
   }
 });
 
-// ========================================================
 // FUNGSI BANTU UMUM
-// ========================================================
 function formatTanggal(iso: string): string {
   if (!iso) return '-';
   const tanggal = new Date(iso);
@@ -329,7 +315,7 @@ function labelStatusBarang(status: StatusBarang): string {
   }
 }
 
-// TAMPILAN TANGGAL HARI INI DI BILAH ATAS
+// Tampilan Tanggal di Bagian Atas
 const tanggalAtas = document.getElementById('tanggalAtas');
 if (tanggalAtas) {
   tanggalAtas.textContent = new Date().toLocaleDateString('id-ID', {
@@ -340,9 +326,7 @@ if (tanggalAtas) {
   });
 }
 
-// ========================================================
-// LENCANA ANGKA DI MENU SAMPING
-// ========================================================
+// Lencana angka di menu samping
 function perbaruiLencanaMenu(): void {
   const jumlahAktif = GudangData.ambilPeminjaman().filter(p => p.status !== 'dikembalikan').length;
   const jumlahMenunggu = GudangData.ambilLaporan().filter(l => l.status === 'menunggu').length;
@@ -360,9 +344,7 @@ function perbaruiLencanaMenu(): void {
   }
 }
 
-// ========================================================
-// DASBOR RINGKASAN (ADMIN)
-// ========================================================
+// Dabor Ringkasan (Admin)
 function tampilkanDasbor(): void {
   const daftarPinjam = GudangData.ambilPeminjaman();
   const daftarPaket = GudangData.ambilPaket();
@@ -444,9 +426,7 @@ function tampilkanDasbor(): void {
   perbaruiLencanaMenu();
 }
 
-// ========================================================
 // FORM PENGAJUAN PEMINJAMAN (PEMINJAM)
-// ========================================================
 function isiPilihanPaket(): void {
   const pilihan = document.getElementById('inputPaket') as HTMLSelectElement | null;
   if (!pilihan) return;
@@ -549,9 +529,8 @@ document.getElementById('formulirPinjam')?.addEventListener('submit', (e: Event)
   pindahTab('log-saya');
 });
 
-// ========================================================
 // DAFTAR PEMINJAMAN AKTIF (ADMIN)
-// ========================================================
+
 function tampilkanAktif(): void {
   const inputCari = document.getElementById('cariAktif') as HTMLInputElement | null;
   const inputFilter = document.getElementById('filterAktif') as HTMLSelectElement | null;
@@ -618,6 +597,7 @@ document.getElementById('cariAktif')?.addEventListener('input', tampilkanAktif);
 document.getElementById('filterAktif')?.addEventListener('change', tampilkanAktif);
 
 // KONFIRMASI PENGEMBALIAN ALAT
+
 window.kembalikanAlat = function (id: string): void {
   const catatan = GudangData.ambilPeminjaman().find(p => p.id === id);
   if (!catatan) return;
@@ -656,9 +636,8 @@ window.konfirmasiPengembalian = function (id: string): void {
   tampilkanSemua();
 };
 
-// ========================================================
 // LAPORAN ALAT HILANG / RUSAK (DARI LOG PEMINJAM)
-// ========================================================
+
 function ambilBarangSudahDilaporkan(catatan: CatatanPinjam): Set<string> {
   const sudahDilaporkan = new Set<string>();
   const daftarLaporan = GudangData.ambilLaporan();
@@ -802,9 +781,8 @@ window.kirimLaporanDariPinjaman = function (idPinjam: string): void {
   perbaruiLencanaMenu();
 };
 
-// ========================================================
 // KELOLA PAKET ALAT (ADMIN)
-// ========================================================
+
 function tampilkanPaket(): void {
   const daftarPaket = GudangData.ambilPaket();
   const wadahDaftar = document.getElementById('daftarPaket');
@@ -1019,9 +997,7 @@ window.konfirmasiHapusPaket = function (id: string): void {
   tampilkanSemua();
 };
 
-// ========================================================
 // PERMINTAAN & LAPORAN KEKURANGAN ALAT (PEMINJAM)
-// ========================================================
 function tampilkanLaporan(): void {
   const daftarLaporan = GudangData.ambilLaporan();
   const wadahDaftar = document.getElementById('daftarLaporan');
@@ -1181,9 +1157,7 @@ window.konfirmasiBatalLaporan = function (id: string): void {
   tampilkanSemua();
 };
 
-// ========================================================
 // RIWAYAT PENGEMBALIAN (ADMIN)
-// ========================================================
 function tampilkanRiwayat(): void {
   const inputCari = document.getElementById('cariRiwayat') as HTMLInputElement | null;
   const kataKunci = inputCari ? inputCari.value.toLowerCase() : '';
@@ -1226,9 +1200,7 @@ function tampilkanRiwayat(): void {
 
 document.getElementById('cariRiwayat')?.addEventListener('input', tampilkanRiwayat);
 
-// ========================================================
 // LOG PEMINJAMAN SAYA (KHUSUS PEMINJAM + LAPOR ALAT HILANG)
-// ========================================================
 function tampilkanLogSaya(): void {
   const inputCari = document.getElementById('cariLogSaya') as HTMLInputElement | null;
   const kataKunci = inputCari ? inputCari.value.toLowerCase().trim() : '';
@@ -1309,9 +1281,7 @@ function tampilkanLogSaya(): void {
 
 document.getElementById('cariLogSaya')?.addEventListener('input', tampilkanLogSaya);
 
-// ========================================================
 // PERBARUI SELURUH TAMPILAN APLIKASI
-// ========================================================
 function tampilkanSemua(): void {
   tampilkanDasbor();
   isiPilihanPaket();

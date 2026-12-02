@@ -1,6 +1,4 @@
-// ========================================================
-// MODEL DATA (TIPE & ANTARMUKA BAHASA INDONESIA)
-// ========================================================
+// Model Data 
 export type StatusBarang = 'tersedia' | 'dipinjam' | 'rusak';
 export type StatusPeminjaman = 'dipinjam' | 'terlambat' | 'dikembalikan';
 export type StatusLaporan = 'menunggu' | 'selesai';
@@ -46,9 +44,7 @@ export interface LaporanBarang {
   catatan?: string;
 }
 
-// ========================================================
-// PENYIMPANAN LOKAL (LOCAL STORAGE)
-// ========================================================
+// Local Storage
 export const KUNCI_PENYIMPANAN = {
   paket: 'sp_packages',
   peminjaman: 'sp_records',
@@ -64,9 +60,7 @@ export function simpanData<T>(kunci: string, data: T): void {
   localStorage.setItem(kunci, JSON.stringify(data));
 }
 
-// ========================================================
-// PENYESUAIAN DATA LAMA (AGAR DATA SEBELUMNYA TETAP TERBACA)
-// ========================================================
+// Penyesuaian Data Lama (Agar data lama tetap bisa digunakan yang baru)
 function ubahStatusBarangLama(status: string): StatusBarang {
   if (status === 'borrowed' || status === 'dipinjam') return 'dipinjam';
   if (status === 'damaged' || status === 'rusak') return 'rusak';
@@ -146,9 +140,7 @@ function migrasiDataLama(): void {
   }
 }
 
-// ========================================================
-// DATA AWAL (DIISI OTOMATIS JIKA PENYIMPANAN MASIH KOSONG)
-// ========================================================
+// Data Awal Paket (Diisi Otomatis Jika Belum Ada Data)
 export function isiDataAwal(): void {
   if (!localStorage.getItem(KUNCI_PENYIMPANAN.paket)) {
     const daftarPaketAwal: PaketAlat[] = [
@@ -231,9 +223,7 @@ export function isiDataAwal(): void {
   migrasiDataLama();
 }
 
-// ========================================================
-// GUDANG DATA (PENGELOLA AKSES BACA & TULIS DATA)
-// ========================================================
+// Pengeola Akses Baca & Tulis Data
 export const GudangData = {
   ambilPaket(): PaketAlat[] {
     return muatData<PaketAlat[]>(KUNCI_PENYIMPANAN.paket, []);

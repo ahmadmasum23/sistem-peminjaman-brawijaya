@@ -153,7 +153,7 @@ export function isiDataAwal(): void {
   if (!localStorage.getItem(KUNCI_PENYIMPANAN.paket)) {
     const daftarPaketAwal: PaketAlat[] = [
       {
-        id: 'pkg-1',
+        id: 'paket-1',
         nama: 'Paket Mengajar',
         deskripsi: 'Perlengkapan presentasi dan papan tulis untuk kegiatan mengajar di kelas',
         daftarBarang: [
@@ -163,6 +163,58 @@ export function isiDataAwal(): void {
           { id: 'i4', nama: 'Pointer Presentasi', kode: 'PTR-001', status: 'tersedia' },
           { id: 'i5', nama: 'Spidol Whiteboard (set)', kode: 'SPD-001', status: 'tersedia' },
           { id: 'i6', nama: 'Penghapus Papan', kode: 'PGH-001', status: 'tersedia' }
+        ]
+      },
+      {
+        id: 'paket-2',
+        nama: 'Paket Mengajar 2',
+        deskripsi: 'Perlengkapan presentasi dan papan tulis untuk kegiatan mengajar di kelas',
+        daftarBarang: [
+          { id: 'i1', nama: 'Proyektor', kode: 'PRJ-002', status: 'tersedia' },
+          { id: 'i2', nama: 'Remote Proyektor', kode: 'RMT-002', status: 'tersedia' },
+          { id: 'i3', nama: 'Kabel HDMI', kode: 'HDM-002', status: 'tersedia' },
+          { id: 'i4', nama: 'Pointer Presentasi', kode: 'PTR-002', status: 'tersedia' },
+          { id: 'i5', nama: 'Spidol Whiteboard (set)', kode: 'SPD-002', status: 'tersedia' },
+          { id: 'i6', nama: 'Penghapus Papan', kode: 'PGH-002', status: 'tersedia' }
+        ]
+      },
+      {
+        id: 'paket-3',
+        nama: 'Paket Mengajar 3',
+        deskripsi: 'Perlengkapan presentasi dan papan tulis untuk kegiatan mengajar di kelas',
+        daftarBarang: [
+          { id: 'i1', nama: 'Proyektor', kode: 'PRJ-003', status: 'tersedia' },
+          { id: 'i2', nama: 'Remote Proyektor', kode: 'RMT-003', status: 'tersedia' },
+          { id: 'i3', nama: 'Kabel HDMI', kode: 'HDM-003', status: 'tersedia' },
+          { id: 'i4', nama: 'Pointer Presentasi', kode: 'PTR-003', status: 'tersedia' },
+          { id: 'i5', nama: 'Spidol Whiteboard (set)', kode: 'SPD-003', status: 'tersedia' },
+          { id: 'i6', nama: 'Penghapus Papan', kode: 'PGH-003', status: 'tersedia' }
+        ]
+      },
+      {
+        id: 'paket-4',
+        nama: 'Paket Mengajar 4',
+        deskripsi: 'Perlengkapan presentasi dan papan tulis untuk kegiatan mengajar di kelas',
+        daftarBarang: [
+          { id: 'i1', nama: 'Proyektor', kode: 'PRJ-004', status: 'tersedia' },
+          { id: 'i2', nama: 'Remote Proyektor', kode: 'RMT-004', status: 'tersedia' },
+          { id: 'i3', nama: 'Kabel HDMI', kode: 'HDM-004', status: 'tersedia' },
+          { id: 'i4', nama: 'Pointer Presentasi', kode: 'PTR-004', status: 'tersedia' },
+          { id: 'i5', nama: 'Spidol Whiteboard (set)', kode: 'SPD-004', status: 'tersedia' },
+          { id: 'i6', nama: 'Penghapus Papan', kode: 'PGH-004', status: 'tersedia' }
+        ]
+      },
+      {
+        id: 'paket-5',
+        nama: 'Paket Mengajar 5',
+        deskripsi: 'Perlengkapan presentasi dan papan tulis untuk kegiatan mengajar di kelas',
+        daftarBarang: [
+          { id: 'i1', nama: 'Proyektor', kode: 'PRJ-005', status: 'tersedia' },
+          { id: 'i2', nama: 'Remote Proyektor', kode: 'RMT-005', status: 'tersedia' },
+          { id: 'i3', nama: 'Kabel HDMI', kode: 'HDM-005', status: 'tersedia' },
+          { id: 'i4', nama: 'Pointer Presentasi', kode: 'PTR-005', status: 'tersedia' },
+          { id: 'i5', nama: 'Spidol Whiteboard (set)', kode: 'SPD-005', status: 'tersedia' },
+          { id: 'i6', nama: 'Penghapus Papan', kode: 'PGH-005', status: 'tersedia' }
         ]
       }
     ];

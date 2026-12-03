@@ -11,6 +11,22 @@
 
 ---
 
+## 👥 Kontributor
+
+**Kelompok 01 — Kelas T1I**  
+Program Studi D3 Teknologi Informasi — Fakultas Vokasi, Universitas Brawijaya  
+Mata Kuliah: Pemrograman Dasar  
+
+| NIM | Nama Mahasiswa | Peran & Kontribusi |
+| :--- | :--- | :--- |
+| **263140707111115** | Nadhif Farras Hanidhio | UI/UX Design, CSS Layouting & Styling Responsif |
+| **263140707111117** | Ahmad Ma'sum | Logika Frontend, Manajemen Peran & Log Peminjam |
+| **263140707111126** | Fadhil Hasan Yuna | Struktur Data Repository, LocalStorage & TypeScript Type System |
+| **263140707111135** | Abdillah Tsaqif Alfa Rossy | Pengujian Sistem, Integrasi Form, & Penyusunan Dokumentasi |
+
+
+---
+
 ## 🎯 Tentang Project
 
 **Sistem Peminjaman Alat Pengajar Dosen** adalah aplikasi berbasis web yang dirancang untuk mempermudah petugas pengelola sarana dan prasarana di Fakultas Vokasi Universitas Brawijaya dalam mencatat, memantau, dan mengelola sirkulasi alat penunjang kegiatan belajar mengajar dosen secara digital dan terstruktur.
@@ -167,20 +183,6 @@ nativ-booking/
 
 ---
 
-## 👥 Kontributor
-
-**Kelompok 01 — Kelas T1I**  
-Program Studi D3 Teknologi Informasi — Fakultas Vokasi, Universitas Brawijaya  
-Mata Kuliah: Pemrograman Dasar  
-
-| NIM | Nama Mahasiswa | Peran & Kontribusi |
-| :--- | :--- | :--- |
-| **263140707111115** | Nadhif Farras Hanidhio | UI/UX Design, CSS Layouting & Styling Responsif |
-| **263140707111117** | Ahmad Ma'sum | Logika Frontend, Manajemen Peran & Log Peminjam |
-| **263140707111126** | Fadhil Hasan Yuna | Struktur Data Repository, LocalStorage & TypeScript Type System |
-| **263140707111135** | Abdillah Tsaqif Alfa Rossy | Pengujian Sistem, Integrasi Form, & Penyusunan Dokumentasi |
-
----
 
 ## 🤝 Mitra Penelitian
 

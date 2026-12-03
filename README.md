@@ -4,10 +4,6 @@
 > Tugas Akhir Semester (UAS) Pemrograman Dasar — Kelas T1I  
 > Program Studi D3 Teknologi Informasi, Fakultas Vokasi, Universitas Brawijaya  
 
-![Version](https://img.shields.io/badge/version-1.0.0-blue)
-![License](https://img.shields.io/badge/license-MIT-green)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6)
-
 
 ---
 
@@ -17,12 +13,12 @@
 Program Studi D3 Teknologi Informasi — Fakultas Vokasi, Universitas Brawijaya  
 Mata Kuliah: Pemrograman Dasar  
 
-| NIM | Nama Mahasiswa | Peran & Kontribusi |
-| :--- | :--- | :--- |
-| **263140707111115** | Nadhif Farras Hanidhio | UI/UX Design, CSS Layouting & Styling Responsif |
-| **263140707111117** | Ahmad Ma'sum | Logika Frontend, Manajemen Peran & Log Peminjam |
-| **263140707111126** | Fadhil Hasan Yuna | Struktur Data Repository, LocalStorage & TypeScript Type System |
-| **263140707111135** | Abdillah Tsaqif Alfa Rossy | Pengujian Sistem, Integrasi Form, & Penyusunan Dokumentasi |
+| NIM | Nama Mahasiswa |
+| :--- | :--- | 
+| **263140707111115** | Nadhif Farras Hanidhio | 
+| **263140707111117** | Ahmad Ma'sum | 
+| **263140707111126** | Fadhil Hasan Yuna | 
+| **263140707111135** | Abdillah Tsaqif Alfa Rossy | 
 
 
 ---
@@ -115,17 +111,17 @@ nativ-booking/
 
 ### Langkah-langkah
 
-1. **Buka folder project** di terminal atau Command Prompt:
+1. **Buka folder project** di terminal atau Command Prompt:Contoh
    ```bash
-   cd c:\Brawijaya\Matkul\MatkulPemgDsar\UAS\nativ-booking
+   cd c:\Brawijaya\Matkul\MatkulPemgDsar\UAS\sistem-peminjaman-brawijaya
    ```
 
-2. **Instal dependensi project** (jika belum):
+3. **Instal dependensi project** (jika belum):
    ```bash
    npm install
    ```
 
-3. **Jalankan aplikasi (Pilih salah satu cara):**
+4. **Jalankan aplikasi (Pilih salah satu cara):**
 
    * **Cara 1: Menggunakan Vite Server (Disarankan)**
      ```bash

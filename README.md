@@ -7,7 +7,7 @@
 
 ---
 
-## 👥 Kontributor
+##  Kontributor
 
 **Kelompok 01 — Kelas T1I**  
 Program Studi D3 Teknologi Informasi — Fakultas Vokasi, Universitas Brawijaya  
@@ -23,7 +23,7 @@ Mata Kuliah: Pemrograman Dasar
 
 ---
 
-## 🤝 Mitra Penelitian
+##  Mitra Penelitian
 
 * **Mitra**: Ruang baca, Universitas Brawijaya
 * **Tanggal Observasi**: Senin, 16 November 2026
@@ -32,7 +32,7 @@ Mata Kuliah: Pemrograman Dasar
 
 ---
 
-## 🎯 Tentang Project
+## Tentang Project
 
 **Sistem Peminjaman Alat Pengajar Dosen** adalah aplikasi berbasis web yang dirancang untuk mempermudah petugas pengelola sarana dan prasarana di Fakultas Vokasi Universitas Brawijaya dalam mencatat, memantau, dan mengelola sirkulasi alat penunjang kegiatan belajar mengajar dosen secara digital dan terstruktur.
 
@@ -40,7 +40,7 @@ Sistem ini menerapkan konsep **"Paket Alat"** — yaitu sekumpulan perlengkapan 
 
 ---
 
-## 📖 Latar Belakang Masalah
+## Latar Belakang Masalah
 
 Dalam kegiatan perkuliahan tatap muka, dosen memerlukan perlengkapan pendukung seperti proyektor, kabel konektor, audio mixer, mikrofon, pointer, spidol, dan penghapus. Berdasarkan hasil survei langsung ke mitra (Kantor Pusat Vokasi UB), proses peminjaman alat selama ini masih dicatat secara manual di buku catatan kertas.
 
@@ -53,7 +53,7 @@ Pencatatan manual tersebut menimbulkan berbagai kendala operasional:
 
 ---
 
-## 🔍 Masalah yang Diselesaikan (Solusi)
+## Masalah yang Diselesaikan (Solusi)
 Sistem ini hadir sebagai solusi berbasis *Graphical User Interface* (GUI) yang interaktif, dan menyimpan seluruh data secara persisten pada peramban (*localStorage*).
 1. **Pencatatan Lengkap**: Mengakomodasi identitas peminjam (Nama, NIM/NIP, Kelas, Ruangan, Tanggal Pinjam, Batas Pengembalian).
 2. **Pembedaan Hak Akses & Tampilan UI**:
@@ -64,7 +64,7 @@ Sistem ini hadir sebagai solusi berbasis *Graphical User Interface* (GUI) yang i
 
 ---
 
-## 🚀 Cara Menjalankan
+##  Cara Menjalankan
 
 ### Prasyarat
 - Peramban web modern (Google Chrome, Microsoft Edge, Mozilla Firefox)
@@ -103,7 +103,7 @@ Sistem ini hadir sebagai solusi berbasis *Graphical User Interface* (GUI) yang i
 ---
 
 
-## 📜 Lisensi
+##  Lisensi
 
 Project ini dikembangkan sebagai tugas akademik Mata Kuliah Pemrograman Dasar.  
 Hak Cipta © 2026 **Kelompok 01 — D3 Teknologi Informasi, Fakultas Vokasi, Universitas Brawijaya**.
